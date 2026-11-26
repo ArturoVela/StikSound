@@ -2,7 +2,7 @@
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { StikSoundError, type MediaEngine, type SoundProvider } from "@stiksound/core";
+import { createProject, ProjectController, StikSoundError, type MediaEngine, type SoundProvider } from "@stiksound/core";
 import { StikSoundMinimalApp, TimelineTrimBar } from "../src/index";
 
 afterEach(() => {
@@ -68,6 +68,56 @@ function createTestEngine(width = 800, height = 400, isGif = false): MediaEngine
 }
 
 describe("StikSoundMinimalApp UI", () => {
+  it("waits for a separate save tap in the web workflow and reuses the video after cancellation", async () => {
+    const engine = createTestEngine();
+    const renderVideo = vi.spyOn(engine, "renderVideo");
+    const controller = new ProjectController(engine);
+    const bytes = new Uint8Array([1]);
+    const withSticker = await controller.importSticker(createProject(), bytes, "sticker.png");
+    const initialState = await controller.importAudioFile(withSticker, bytes, "sound.mp3");
+    const saveArtifact = vi.fn().mockResolvedValueOnce(false).mockResolvedValueOnce(undefined);
+    const shareArtifact = vi.fn().mockResolvedValue("shared");
+    render(
+      <StikSoundMinimalApp
+        engine={engine}
+        initialState={initialState}
+        shell={{ saveArtifact, shareArtifact }}
+        webWorkflow={{
+          es: {
+            intro: "Editor",
+            audio: "Audio",
+            replaceAudio: "Cambiar audio",
+            create: "Crear MP4",
+            rendering: "Preparando",
+            ready: "Video listo",
+            help: "WhatsApp",
+            gallery: "Galería",
+            createSticker: "Crear sticker",
+            compatibility: "Beta",
+            videoFallback: "Compartir video",
+            forkCredit: "Fork de",
+            authorCredit: " · Arturo Vela"
+          }
+        }}
+      />
+    );
+
+    fireEvent.click(screen.getByRole("button", { name: "Crear MP4" }));
+    const saveButton = await screen.findByTestId<HTMLButtonElement>("save-ready-video");
+    expect(saveArtifact).not.toHaveBeenCalled();
+    expect(shareArtifact).not.toHaveBeenCalled();
+
+    fireEvent.click(saveButton);
+    await waitFor(() => expect(saveButton.disabled).toBe(false));
+    expect(saveArtifact).toHaveBeenCalledTimes(1);
+    expect(screen.queryByTestId("status-banner")).toBeNull();
+
+    fireEvent.click(saveButton);
+    await screen.findByTestId("status-banner");
+    expect(saveArtifact.mock.calls[1]?.[0]).toBe(saveArtifact.mock.calls[0]?.[0]);
+    expect(renderVideo).toHaveBeenCalledTimes(1);
+  });
+
   it("supports GIF/PNG, zero-click hover 1:1 crop, arrow preview/copy, download format picker, and X reset", async () => {
     const saveArtifact = vi.fn().mockResolvedValue(undefined);
     const copyArtifactToClipboard = vi.fn().mockResolvedValue(undefined);
