@@ -6,7 +6,7 @@
 
 **Create 5s or 10s sound videos (with an on-screen toggle) from a PNG, JPG, WebP, or animated GIF: paste your sticker, pick a local audio file or a MyInstants link, trim the exact clip, and export everything 100% locally.**
 
-[![Use on the Web](https://img.shields.io/badge/Use%20on%20the%20Web-GitHub%20Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://sound.wpp.velaarturo.com/)
+[![Use on the Web](https://img.shields.io/badge/Use%20on%20the%20Web-Cloudflare%20Workers-f48120?style=for-the-badge&logo=cloudflare&logoColor=white)](https://sound.wpp.velaarturo.com/)
 [![Download](https://img.shields.io/github/v/release/SilverFeit/StikSound?style=for-the-badge&label=Download&color=25D366)](https://github.com/SilverFeit/StikSound/releases/latest)
 
 [![Platforms](https://img.shields.io/badge/Platforms-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Chrome-25D366?style=flat-square)](#web-version-vs-install)
@@ -30,7 +30,7 @@ You can use **StikSound directly in your browser** with zero installation (works
 >
 > **Want to paste direct MyInstants links?** Because of browser CORS security rules, MyInstants blocks direct downloads from static web pages. To paste MyInstants URLs directly, **install** the [Desktop app (Windows/macOS) or Chrome Extension](https://github.com/SilverFeit/StikSound/releases/latest) — or download the MP3 from MyInstants first and pick it in the web app.
 
-| Feature | 🌐 Web Version (GitHub Pages) | 💻 Desktop App / 🧩 Chrome Extension |
+| Feature | 🌐 Web Version (Cloudflare Workers) | 💻 Desktop App / 🧩 Chrome Extension |
 | --- | :---: | :---: |
 | **Installation required** | ❌ None ([open now](https://sound.wpp.velaarturo.com/)) | ✅ [Download release](https://github.com/SilverFeit/StikSound/releases/latest) |
 | **100% local processing** | ✅ | ✅ |
@@ -86,7 +86,7 @@ StikSound combines **a square image** and **an audio clip** into a downloadable 
 apps/
   desktop/       Tauri app for Windows/macOS
   extension/     Chrome Manifest V3 extension
-  web/           Web App / PWA deployed on GitHub Pages
+  web/           Web App / PWA deployed on Cloudflare Workers
 packages/
   core/          Project model, invariants, validation & use cases
   ui/            Shared React editor, trim bar & 9-language i18n

@@ -6,7 +6,7 @@
 
 **Crie vídeos curtos com som de até 5 ou 10 segundos (com seletor na tela) a partir de PNG, JPG, WebP ou GIF animado: cole seu sticker, escolha um áudio local ou um link do MyInstants, recorte o trecho exato e exporte tudo 100% localmente.**
 
-[![Usar na Web](https://img.shields.io/badge/Usar%20na%20Web-GitHub%20Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://sound.wpp.velaarturo.com/)
+[![Usar na Web](https://img.shields.io/badge/Usar%20na%20Web-Cloudflare%20Workers-f48120?style=for-the-badge&logo=cloudflare&logoColor=white)](https://sound.wpp.velaarturo.com/)
 [![Baixar](https://img.shields.io/github/v/release/SilverFeit/StikSound?style=for-the-badge&label=Baixar&color=25D366)](https://github.com/SilverFeit/StikSound/releases/latest)
 
 [![Platforms](https://img.shields.io/badge/Platforms-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Chrome-25D366?style=flat-square)](#versão-web-vs-instalar)
@@ -30,7 +30,7 @@ Você pode usar o **StikSound diretamente no navegador** sem instalar nada (func
 >
 > **Quer colar links diretos do MyInstants?** Por regras de segurança dos navegadores (CORS), o MyInstants bloqueia downloads diretos a partir de páginas web estáticas. Para usar links do MyInstants diretamente, **instale** o [App de Desktop (Windows/macOS) ou a Extensão do Chrome](https://github.com/SilverFeit/StikSound/releases/latest) — ou baixe o MP3 do MyInstants antes e selecione-o na versão web.
 
-| Recurso | 🌐 Versão Web (GitHub Pages) | 💻 App Desktop / 🧩 Extensão Chrome |
+| Recurso | 🌐 Versão Web (Cloudflare Workers) | 💻 App Desktop / 🧩 Extensão Chrome |
 | --- | :---: | :---: |
 | **Instalação necessária** | ❌ Nenhuma ([abrir agora](https://sound.wpp.velaarturo.com/)) | ✅ [Baixar release](https://github.com/SilverFeit/StikSound/releases/latest) |
 | **Processamento 100% local** | ✅ | ✅ |
@@ -86,7 +86,7 @@ O StikSound combina **uma imagem quadrada** e **um trecho de áudio** em um arqu
 apps/
   desktop/       App Tauri para Windows/macOS
   extension/     Extensão Chrome Manifest V3
-  web/           App Web / PWA publicado no GitHub Pages
+  web/           App Web / PWA publicado no Cloudflare Workers
 packages/
   core/          Modelo de projeto, invariantes, validação e casos de uso
   ui/            Editor React compartilhado, barra de recorte e i18n (9 idiomas)

@@ -179,7 +179,7 @@ jobs:
           body: |
             ## 🌐 Versión Web (sin instalación) y Descargas (100% local, sin FFmpeg)
 
-            > **¿Prefieres no instalar nada?** Usa la versión web en **[silverfeit.github.io/StikSound](https://silverfeit.github.io/StikSound/)** (funciona en PC, Android y iPhone como PWA con audios descargados en tu dispositivo). Para pegar enlaces directos de **MyInstants** o exportar **WebM transparente**, descarga la app de escritorio o la extensión de Chrome abajo.
+            > **¿Prefieres no instalar nada?** Usa la versión web en **[sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/)** (funciona en PC, Android y iPhone como PWA con audios descargados en tu dispositivo). Para pegar enlaces directos de **MyInstants** o exportar **WebM transparente**, descarga la app de escritorio o la extensión de Chrome abajo.
 
             | Plataforma | Archivo recomendado | Cómo usar |
             | --- | --- | --- |
@@ -209,7 +209,7 @@ jobs:
             <details>
             <summary><strong>🇺🇸 English — Release Guide & Downloads (Click to expand)</strong></summary>
 
-            > **Prefer zero installation?** Use the Web App at **[silverfeit.github.io/StikSound](https://silverfeit.github.io/StikSound/)** (works on PC, Android & iPhone PWA with downloaded audio files). To paste direct **MyInstants** links or export **transparent WebM**, download the Desktop app or Chrome extension below.
+            > **Prefer zero installation?** Use the Web App at **[sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/)** (works on PC, Android & iPhone PWA with downloaded audio files). To paste direct **MyInstants** links or export **transparent WebM**, download the Desktop app or Chrome extension below.
 
             | Platform | Recommended file | How to use |
             | --- | --- | --- |
@@ -237,7 +237,7 @@ jobs:
             <details>
             <summary><strong>🇧🇷 Português — Guia de Lançamento e Downloads (Clique para expandir)</strong></summary>
 
-            > **Prefere não instalar nada?** Use a versão web em **[silverfeit.github.io/StikSound](https://silverfeit.github.io/StikSound/)** (funciona no PC, Android e iPhone como PWA com áudios baixados). Para colar links diretos do **MyInstants** ou exportar **WebM transparente**, baixe o app de desktop ou a extensão do Chrome abaixo.
+            > **Prefere não instalar nada?** Use a versão web em **[sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/)** (funciona no PC, Android e iPhone como PWA com áudios baixados). Para colar links diretos do **MyInstants** ou exportar **WebM transparente**, baixe o app de desktop ou a extensão do Chrome abaixo.
 
             | Plataforma | Arquivo recomendado | Como usar |
             | --- | --- | --- |
