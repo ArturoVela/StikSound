@@ -21,8 +21,8 @@ Static WebP encoding uses libwebp compiled to WebAssembly (`@jsquash/webp`), so 
 From the repository root:
 
 ```bash
-npm install
-npm run build --workspace=@stiksound/cli
+pnpm install --frozen-lockfile
+pnpm --filter @stiksound/cli build
 node apps/cli/dist/cli.mjs --help
 ```
 

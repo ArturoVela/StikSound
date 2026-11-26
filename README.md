@@ -6,14 +6,14 @@
 
 **Crea stickers con sonido de hasta 5 o 10 segundos (con switch en pantalla) a partir de un PNG, JPG, WebP o GIF animado: pega tu sticker, elige un audio local o un enlace de MyInstants, recorta el fragmento exacto y exporta todo localmente.**
 
-[![Usar en la Web](https://img.shields.io/badge/Usar%20en%20la%20Web-GitHub%20Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://silverfeit.github.io/StikSound/)
+[![Usar en la Web](https://img.shields.io/badge/Usar%20en%20la%20Web-GitHub%20Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://sound.wpp.velaarturo.com/)
 [![Descargar](https://img.shields.io/github/v/release/SilverFeit/StikSound?style=for-the-badge&label=Descargar&color=25D366)](https://github.com/SilverFeit/StikSound/releases/latest)
 
 [![Platforms](https://img.shields.io/badge/Platforms-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Chrome-25D366?style=flat-square)](#usar-en-la-web-vs-instalar)
 [![Local Processing](https://img.shields.io/badge/Procesamiento-100%25%20local-10b981?style=flat-square)](#privacidad-y-seguridad)
 [![License](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-6366f1?style=flat-square)](LICENSE-MIT)
 
-[**Usar en la Web**](https://silverfeit.github.io/StikSound/) · [**Descargar**](https://github.com/SilverFeit/StikSound/releases/latest) · [**Guía de uso**](#guía-de-uso-paso-a-paso) · [**Cómo funciona internamente**](#cómo-funciona-internamente) · [**Desarrollo**](#desarrollo)
+[**Usar en la Web**](https://sound.wpp.velaarturo.com/) · [**Descargar**](https://github.com/SilverFeit/StikSound/releases/latest) · [**Guía de uso**](#guía-de-uso-paso-a-paso) · [**Cómo funciona internamente**](#cómo-funciona-internamente) · [**Desarrollo**](#desarrollo)
 
 **🌐 Idioma / Language / Idioma:** **🇪🇸 Español (Principal)** · [**🇺🇸 English**](README.en.md) · [**🇧🇷 Português**](README.pt.md)
 
@@ -21,18 +21,26 @@
 
 ---
 
+## Usar el editor web
+
+1. Elige una imagen, GIF o video corto y agrega un audio de tu dispositivo. Los videos con pista de audio la cargan automáticamente.
+2. Elige el límite de 5 o 10 segundos, ajusta el fragmento y pulsa **Crear video MP4**.
+3. Pulsa **Guardar MP4**. Si tu cuenta de WhatsApp Beta para Android permite crear stickers con sonido desde la galería, abre un chat y elige **Stickers → Crear (+)**. También puedes mandar el MP4 como video.
+
+Este fork de [SilverFeit/StikSound](https://github.com/SilverFeit/StikSound) publica la web en [sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/).
+
 ## 🌐 Usar en la Web vs. Instalar
 
 Puedes usar **StikSound directamente desde el navegador** sin instalar nada (funciona en PC, Android y iPhone como PWA), pero ten en cuenta la diferencia con **MyInstants**:
 
 > [!IMPORTANT]
-> **Versión Web ([silverfeit.github.io/StikSound](https://silverfeit.github.io/StikSound/)):** funciona **solo con audios ya descargados** en tu dispositivo (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) o el sonido de un video corto.
+> **Versión Web ([sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/)):** funciona **solo con audios ya descargados** en tu dispositivo (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) o el sonido de un video corto.
 >
 > **¿Quieres pegar enlaces directos de MyInstants?** Por seguridad de los navegadores (CORS), MyInstants bloquea la descarga directa desde páginas web. Para usar enlaces de MyInstants **toca instalar** la [app de escritorio (Windows/macOS) o la extensión de Chrome](https://github.com/SilverFeit/StikSound/releases/latest) — o bien descargar primero el MP3 desde MyInstants y elegirlo manualmente en la web.
 
 | Característica | 🌐 Versión Web (GitHub Pages) | 💻 App Escritorio / 🧩 Extensión Chrome |
 | --- | :---: | :---: |
-| **Instalación requerida** | ❌ Ninguna ([abrir ahora](https://silverfeit.github.io/StikSound/)) | ✅ [Descargar release](https://github.com/SilverFeit/StikSound/releases/latest) |
+| **Instalación requerida** | ❌ Ninguna ([abrir ahora](https://sound.wpp.velaarturo.com/)) | ✅ [Descargar release](https://github.com/SilverFeit/StikSound/releases/latest) |
 | **Procesamiento 100% local** | ✅ | ✅ |
 | **Stickers PNG / JPG / WebP / GIF** | ✅ | ✅ |
 | **Videos cortos (`MP4`, `MOV`, `WebM`) como sticker** | ✅ | — |
@@ -47,7 +55,7 @@ Puedes usar **StikSound directamente desde el navegador** sin instalar nada (fun
 <br />
 
 - **Full English README:** [**README.en.md**](README.en.md)
-- **Web version ([silverfeit.github.io/StikSound](https://silverfeit.github.io/StikSound/)):** zero install (PC, Android & iPhone PWA). Runs **100% locally** using downloaded audio files (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) or short video clips (`MP4`, `MOV`, `WebM`).
+- **Web version ([sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/)):** zero install (PC, Android & iPhone PWA). Runs **100% locally** using downloaded audio files (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) or short video clips (`MP4`, `MOV`, `WebM`).
 - **Direct MyInstants links:** blocked by browser CORS on static web pages. To paste MyInstants URLs directly (or export transparent WebM), install the [**Desktop app (Windows/macOS) or Chrome Extension**](https://github.com/SilverFeit/StikSound/releases/latest).
 - **In-app languages (9):** Español, English, Português, Français, Deutsch, Italiano, Русский, 中文, and العربية (selectable from `⋯`).
 
@@ -59,7 +67,7 @@ Puedes usar **StikSound directamente desde el navegador** sin instalar nada (fun
 <br />
 
 - **README completo em Português:** [**README.pt.md**](README.pt.md)
-- **Versão Web ([silverfeit.github.io/StikSound](https://silverfeit.github.io/StikSound/)):** sem instalação (PC, Android e PWA no iPhone). Roda **100% localmente** com áudios já baixados (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) ou vídeos curtos (`MP4`, `MOV`, `WebM`).
+- **Versão Web ([sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/)):** sem instalação (PC, Android e PWA no iPhone). Roda **100% localmente** com áudios já baixados (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) ou vídeos curtos (`MP4`, `MOV`, `WebM`).
 - **Links diretos do MyInstants:** bloqueados por CORS nos navegadores em páginas web estáticas. Para colar links do MyInstants diretamente (ou exportar WebM transparente), instale o [**App de Desktop (Windows/macOS) ou a Extensão do Chrome**](https://github.com/SilverFeit/StikSound/releases/latest).
 - **Idiomas no app (9):** Español, English, Português, Français, Deutsch, Italiano, Русский, 中文 e العربية (selecionável em `⋯`).
 
@@ -368,24 +376,31 @@ En macOS, si aparece el aviso de desarrollador no verificado, haz clic derecho s
 ### Instalar dependencias
 
 ```bash
-git clone https://github.com/SilverFeit/StikSound.git
+git clone https://github.com/ArturoVela/StikSound.git
 cd StikSound
-npm install
+corepack enable
+pnpm install --frozen-lockfile
+```
+
+### Abrir la web en desarrollo
+
+```bash
+pnpm --filter @stiksound/web dev
 ```
 
 ### Ejecutar validaciones
 
 ```bash
-npm run typecheck
-npm test
-npm run build
+pnpm typecheck
+pnpm test
+pnpm build
 cargo test --workspace --exclude stiksound-desktop
 ```
 
 ### Ejecutar la extensión en modo desarrollo
 
 ```bash
-npm run build --workspace=@stiksound/extension
+pnpm --filter @stiksound/extension build
 ```
 
 Luego carga `apps/extension/dist` como extensión descomprimida desde `chrome://extensions/`.
@@ -393,27 +408,27 @@ Luego carga `apps/extension/dist` como extensión descomprimida desde `chrome://
 Para reconstruir automáticamente al editar:
 
 ```bash
-npm run dev --workspace=@stiksound/extension
+pnpm --filter @stiksound/extension dev
 ```
 
 ### Ejecutar el frontend desktop con Vite
 
 ```bash
-npm run dev --workspace=@stiksound/desktop
+pnpm --filter @stiksound/desktop dev
 ```
 
 ### Ejecutar la app Tauri completa
 
 ```bash
 cd apps/desktop
-npx tauri dev
+pnpm exec tauri dev
 ```
 
 ### Compilar la app desktop
 
 ```bash
 cd apps/desktop
-npx tauri build
+pnpm exec tauri build
 ```
 
 ---

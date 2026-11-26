@@ -63,10 +63,11 @@ async function shareFile(file: File): Promise<ShareOutcome | "unsupported"> {
 }
 
 /** On phones, saving goes through the share sheet when it can (Save Video / Save to Files). */
-async function saveFile(file: File): Promise<void> {
+async function saveFile(file: File): Promise<void | false> {
   if (isTouch) {
     const outcome = await shareFile(file);
-    if (outcome === "shared" || outcome === "cancelled") return;
+    if (outcome === "cancelled") return false;
+    if (outcome === "shared") return;
   }
   downloadFile(file);
 }
@@ -82,55 +83,82 @@ const shell: ShellBridge = {
     return outcome;
   },
   async saveArtifact(artifact) {
-    await saveFile(toFile(artifact));
+    return saveFile(toFile(artifact));
   },
   async saveProjectZip(zipBytes, suggestedName) {
     await saveFile(new File([zipBytes.slice().buffer], suggestedName, { type: "application/zip" }));
   }
 };
 
+const webWorkflow = {
+  es: {
+    intro: "Combina un sticker y un audio en un video cuadrado para WhatsApp. Tus archivos se procesan en tu dispositivo.",
+    audio: "2. Agrega un audio",
+    replaceAudio: "Cambiar audio",
+    create: "3. Crear video MP4",
+    rendering: "Preparando video…",
+    ready: "Tu video está listo",
+    help: "Cómo usarlo en WhatsApp",
+    compatibility: "La opción de crear un sticker con sonido desde un video depende de tu cuenta en WhatsApp Beta para Android.",
+    gallery: "Guarda el MP4 en la galería de tu teléfono.",
+    createSticker: "En un chat de WhatsApp, abre Stickers, toca Crear (+) y elige el video de la galería.",
+    videoFallback: "También puedes compartir el MP4 en cualquier chat como video."
+  },
+  en: {
+    intro: "Combine a sticker and audio into a square video for WhatsApp. Your files are processed on your device.",
+    audio: "2. Add audio",
+    replaceAudio: "Replace audio",
+    create: "3. Create MP4 video",
+    rendering: "Creating video…",
+    ready: "Your video is ready",
+    help: "How to use it in WhatsApp",
+    compatibility: "Creating a sound sticker from a video depends on your WhatsApp Beta account on Android.",
+    gallery: "Save the MP4 to your phone’s gallery.",
+    createSticker: "In a WhatsApp chat, open Stickers, tap Create (+), and select the video from your gallery.",
+    videoFallback: "You can also share the MP4 in any chat as a video."
+  }
+};
+
 const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   es: {
-    exportTooltip: "Crear el video y compartirlo",
-    exportDisabledMissingAudio: "Agrega un audio (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 Elegir audio (MP3, M4A, WAV)",
+    exportTooltip: "Previsualizar el video MP4",
+    exportDisabledMissingAudio: "Agrega un archivo de audio",
+    audioPickBtn: "Elegir audio",
     copyAgainBtn: "Compartir",
-    downloadTooltip: "Guardar",
-    downloadBtnLabel: "Guardar",
+    downloadTooltip: "Más formatos",
+    downloadBtnLabel: "Guardar MP4",
     downloadChooseFormat: "Elige qué guardar:",
     downloadFmtMp4: "Video MP4 (5s / 10s)",
-    exportSuccessVideo:
-      "Listo (Archivos → Descargas). A día de hoy, subir el MP4 como sticker con sonido solo funciona directamente en Android con WhatsApp Beta (no en PC, Web ni iPhone).",
+    exportSuccessVideo: "MP4 listo. Si lo descargaste, búscalo en Descargas.",
     aboutRights:
       "Versión web. Todo se procesa en tu teléfono; nada se sube a internet. Para usar un sonido de MyInstants, descárgalo primero desde Safari y luego elígelo con el botón de audio. El video dura como máximo 5 o 10 segundos, según el botón de la barra (por defecto, 10).",
     ...(isTouch
       ? {
-          stickerDropTitle: "Toca para elegir tu sticker",
-          stickerDropHint: "Foto, GIF o video corto desde Fotos o Archivos",
+          stickerDropTitle: "1. Elige tu sticker",
+          stickerDropHint: "Imagen, GIF o video corto de tu galería.",
           hoverCropHint: "Arrastra para encuadrar"
         }
-      : { stickerDropHint: "Arrastra o haz clic: PNG, GIF, WebP, JPG o video corto (MP4, MOV)" })
+      : { stickerDropTitle: "1. Elige tu sticker", stickerDropHint: "Abre, arrastra o pega una imagen, GIF o video corto." })
   },
   en: {
-    exportTooltip: "Make the video and share it",
-    exportDisabledMissingAudio: "Add a sound (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 Choose sound (MP3, M4A, WAV)",
+    exportTooltip: "Preview the MP4 video",
+    exportDisabledMissingAudio: "Add an audio file",
+    audioPickBtn: "Choose audio",
     copyAgainBtn: "Share",
-    downloadTooltip: "Save",
-    downloadBtnLabel: "Save",
+    downloadTooltip: "More formats",
+    downloadBtnLabel: "Save MP4",
     downloadChooseFormat: "Choose what to save:",
     downloadFmtMp4: "MP4 video (5s / 10s)",
-    exportSuccessVideo:
-      "Done (Files → Downloads). As of today, uploading the MP4 as a sound sticker only works directly on Android with WhatsApp Beta (not on PC, Web, or iPhone).",
+    exportSuccessVideo: "MP4 ready. If you downloaded it, look in Downloads.",
     aboutRights:
       "Web version. Everything runs on your phone; nothing is uploaded. To use a MyInstants sound, download it in Safari first, then pick it with the sound button. The video is at most 5 or 10 seconds, chosen with the bar button (10 by default).",
     ...(isTouch
       ? {
-          stickerDropTitle: "Tap to choose your sticker",
-          stickerDropHint: "Photo, GIF or short video from Photos or Files",
+          stickerDropTitle: "1. Choose your sticker",
+          stickerDropHint: "Image, GIF or short video from your gallery.",
           hoverCropHint: "Drag to frame"
         }
-      : { stickerDropHint: "Drop or click: PNG, GIF, WebP, JPG or a short video (MP4, MOV)" })
+      : { stickerDropTitle: "1. Choose your sticker", stickerDropHint: "Open, drop or paste an image, GIF or short video." })
   },
   pt: {
     exportTooltip: "Criar o vídeo e compartilhar",
@@ -286,6 +314,7 @@ createRoot(document.getElementById("root")!).render(
       initialLocale={locale}
       platform={{ transparentVideo: false, myInstantsUrl: false, videoStickers: true }}
       labelOverrides={webLabels}
+      webWorkflow={webWorkflow}
     />
   </React.StrictMode>
 );

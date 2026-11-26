@@ -13,6 +13,6 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@stiksound/core": "*"
+    "@stiksound/core": "workspace:*"
   }
 }

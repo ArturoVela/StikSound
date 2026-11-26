@@ -20,9 +20,9 @@
   "dependencies": {
     "@jsquash/webp": "^1.5.0",
     "@modelcontextprotocol/sdk": "^1.27.1",
-    "@stiksound/core": "*",
-    "@stiksound/media-web": "*",
-    "@stiksound/providers": "*",
+    "@stiksound/core": "workspace:*",
+    "@stiksound/media-web": "workspace:*",
+    "@stiksound/providers": "workspace:*",
     "fflate": "^0.8.2",
     "zod": "^3.25.76"
   },

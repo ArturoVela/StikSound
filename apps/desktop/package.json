@@ -11,10 +11,10 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@stiksound/core": "*",
-    "@stiksound/media-web": "*",
-    "@stiksound/providers": "*",
-    "@stiksound/ui": "*",
+    "@stiksound/core": "workspace:*",
+    "@stiksound/media-web": "workspace:*",
+    "@stiksound/providers": "workspace:*",
+    "@stiksound/ui": "workspace:*",
     "@tauri-apps/api": "^2.1.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

@@ -6,14 +6,14 @@
 
 **Crie vídeos curtos com som de até 5 ou 10 segundos (com seletor na tela) a partir de PNG, JPG, WebP ou GIF animado: cole seu sticker, escolha um áudio local ou um link do MyInstants, recorte o trecho exato e exporte tudo 100% localmente.**
 
-[![Usar na Web](https://img.shields.io/badge/Usar%20na%20Web-GitHub%20Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://silverfeit.github.io/StikSound/)
+[![Usar na Web](https://img.shields.io/badge/Usar%20na%20Web-GitHub%20Pages-0ea5e9?style=for-the-badge&logo=githubpages&logoColor=white)](https://sound.wpp.velaarturo.com/)
 [![Baixar](https://img.shields.io/github/v/release/SilverFeit/StikSound?style=for-the-badge&label=Baixar&color=25D366)](https://github.com/SilverFeit/StikSound/releases/latest)
 
 [![Platforms](https://img.shields.io/badge/Platforms-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Chrome-25D366?style=flat-square)](#versão-web-vs-instalar)
 [![Local Processing](https://img.shields.io/badge/Processamento-100%25%20local-10b981?style=flat-square)](#privacidade-e-segurança)
 [![License](https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-6366f1?style=flat-square)](LICENSE-MIT)
 
-[**Usar na Web**](https://silverfeit.github.io/StikSound/) · [**Baixar**](https://github.com/SilverFeit/StikSound/releases/latest) · [**Guia Passo a Passo**](#guia-passo-a-passo) · [**Como Funciona**](#como-funciona-internamente) · [**Desenvolvimento**](#desenvolvimento)
+[**Usar na Web**](https://sound.wpp.velaarturo.com/) · [**Baixar**](https://github.com/SilverFeit/StikSound/releases/latest) · [**Guia Passo a Passo**](#guia-passo-a-passo) · [**Como Funciona**](#como-funciona-internamente) · [**Desenvolvimento**](#desenvolvimento)
 
 **🌐 Idioma / Language / Idioma:** [**🇪🇸 Español (Principal)**](README.md) · [**🇺🇸 English**](README.en.md) · **🇧🇷 Português**
 
@@ -26,13 +26,13 @@
 Você pode usar o **StikSound diretamente no navegador** sem instalar nada (funciona no PC, Android e iPhone como PWA), observando a diferença em relação ao **MyInstants**:
 
 > [!IMPORTANT]
-> **Versão Web ([silverfeit.github.io/StikSound](https://silverfeit.github.io/StikSound/)):** funciona **apenas com áudios já baixados** no seu aparelho (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) ou o áudio de um vídeo curto.
+> **Versão Web ([sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/)):** funciona **apenas com áudios já baixados** no seu aparelho (`MP3`, `WAV`, `M4A`, `OGG`, `AAC`) ou o áudio de um vídeo curto.
 >
 > **Quer colar links diretos do MyInstants?** Por regras de segurança dos navegadores (CORS), o MyInstants bloqueia downloads diretos a partir de páginas web estáticas. Para usar links do MyInstants diretamente, **instale** o [App de Desktop (Windows/macOS) ou a Extensão do Chrome](https://github.com/SilverFeit/StikSound/releases/latest) — ou baixe o MP3 do MyInstants antes e selecione-o na versão web.
 
 | Recurso | 🌐 Versão Web (GitHub Pages) | 💻 App Desktop / 🧩 Extensão Chrome |
 | --- | :---: | :---: |
-| **Instalação necessária** | ❌ Nenhuma ([abrir agora](https://silverfeit.github.io/StikSound/)) | ✅ [Baixar release](https://github.com/SilverFeit/StikSound/releases/latest) |
+| **Instalação necessária** | ❌ Nenhuma ([abrir agora](https://sound.wpp.velaarturo.com/)) | ✅ [Baixar release](https://github.com/SilverFeit/StikSound/releases/latest) |
 | **Processamento 100% local** | ✅ | ✅ |
 | **Stickers PNG / JPG / WebP / GIF** | ✅ | ✅ |
 | **Vídeos curtos (`MP4`, `MOV`, `WebM`) como sticker** | ✅ | — |
@@ -126,12 +126,13 @@ docs/            Requisitos, arquitetura, especificações e decisões
 ## Desenvolvimento
 
 ```bash
-git clone https://github.com/SilverFeit/StikSound.git
+git clone https://github.com/ArturoVela/StikSound.git
 cd StikSound
-npm install
-npm run typecheck
-npm test
-npm run build
+corepack enable
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
+pnpm build
 cargo test --workspace --exclude stiksound-desktop
 ```
 

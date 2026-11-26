@@ -22,6 +22,7 @@ export interface TimelineTrimBarProps {
   labels: {
     placeholder: string;
     pickBtn: string;
+    replaceBtn?: string;
     play: string;
     stop: string;
     maxDurationAria?: string;
@@ -237,6 +238,16 @@ export const TimelineTrimBar: React.FC<TimelineTrimBarProps> = ({
             {formatSec(selectedMs)} / {formatSec(maxWindowMs)}
           </span>
           {renderDurationSwitch()}
+          {labels.replaceBtn && (
+            <button
+              type="button"
+              className="stik-pill-btn"
+              disabled={isBusy}
+              onClick={() => fileRef.current?.click()}
+            >
+              {labels.replaceBtn}
+            </button>
+          )}
         </div>
       )}
     </div>

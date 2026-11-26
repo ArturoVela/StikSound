@@ -13,7 +13,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
-    "@stiksound/core": "*",
+    "@stiksound/core": "workspace:*",
     "fflate": "^0.8.2",
     "mp4-muxer": "^5.1.4",
     "webm-muxer": "^5.0.2"

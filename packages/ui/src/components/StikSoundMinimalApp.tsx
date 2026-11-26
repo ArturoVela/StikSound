@@ -32,7 +32,7 @@ import { TimelineTrimBar } from "./TimelineTrimBar";
 export type ShareOutcome = "shared" | "cancelled" | "needs-tap";
 
 export interface ShellBridge {
-  saveArtifact(artifact: ExportArtifact): Promise<string | void>;
+  saveArtifact(artifact: ExportArtifact): Promise<string | void | false>;
   copyArtifactToClipboard?(artifact: ExportArtifact): Promise<void>;
   /**
    * Mobile web: hand the video to the OS share sheet (WhatsApp, Save Video, Files).
@@ -57,6 +57,20 @@ const VIDEO_ACCEPT = "video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm"
 
 export type UiLabels = typeof esLocale;
 
+interface WebWorkflowLabels {
+  intro: string;
+  audio: string;
+  replaceAudio: string;
+  create: string;
+  rendering: string;
+  ready: string;
+  help: string;
+  gallery: string;
+  createSticker: string;
+  compatibility: string;
+  videoFallback: string;
+}
+
 export interface StikSoundMinimalAppProps {
   engine: MediaEngine;
   providers?: SoundProvider[];
@@ -65,6 +79,7 @@ export interface StikSoundMinimalAppProps {
   initialState?: ProjectWorkspaceState;
   platform?: PlatformOptions;
   labelOverrides?: Partial<Record<LocaleCode, Partial<UiLabels>>>;
+  webWorkflow?: Partial<Record<LocaleCode, WebWorkflowLabels>>;
   appVersion?: string;
 }
 
@@ -107,6 +122,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   initialState,
   platform,
   labelOverrides,
+  webWorkflow,
   appVersion = "1.1.3"
 }) => {
   const allowTransparent = platform?.transparentVideo !== false;
@@ -131,7 +147,9 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const previewVideoRef = useRef<HTMLVideoElement | null>(null);
   const playbackTimerRef = useRef<number | null>(null);
+  const readyHeadingRef = useRef<HTMLHeadingElement>(null);
 
+  const workflow = webWorkflow?.[locale];
   const copy: UiLabels = useMemo(
     () => ({ ...LOCALES[locale], ...labelOverrides?.[locale] }),
     [locale, labelOverrides]
@@ -140,7 +158,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   const audio = project.manifest.audios[0];
   const assoc = project.manifest.associations[0];
   const activeProfile = project.manifest.export.profile;
-  const profileDef = EXPORT_PROFILES[activeProfile];
+  const profileDef = EXPORT_PROFILES[workflow ? "video-mp4" : activeProfile];
   const effectiveMaxAudioMs = profileDef.requiresAudio
     ? Math.min(maxDurationMs, profileDef.maxAudioMs)
     : maxDurationMs;
@@ -148,6 +166,10 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   // Sound taken from the clip itself: the trim window also picks which part of the clip is used.
   const audioFromVideo = audio?.source.type === "video-track";
   const videoOffsetMs = stickerIsVideo && audioFromVideo ? assoc?.start_ms ?? 0 : 0;
+
+  useEffect(() => {
+    if (readyArtifact) readyHeadingRef.current?.focus();
+  }, [readyArtifact]);
 
   const stickerFile = sticker?.file;
   const stickerFormat = sticker?.format;
@@ -445,11 +467,11 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
     setStatusMessage(null);
     try {
       const compatibleProfile: ExportProfileId =
-        activeProfile === "video-webm-alpha" && allowTransparent ? "video-webm-alpha" : "video-mp4";
+        !workflow && activeProfile === "video-webm-alpha" && allowTransparent ? "video-webm-alpha" : "video-mp4";
       const artifact =
         readyArtifact ?? (await controller.exportProject(project, compatibleProfile, maxDurationMs));
       setReadyArtifact(artifact);
-      await copyArtifactNow(artifact);
+      if (!workflow) await copyArtifactNow(artifact);
     } catch (err) {
       handleError(err);
     } finally {
@@ -470,8 +492,11 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
     setErrorMessage(null);
     setStatusMessage(null);
     try {
-      const artifact = await controller.exportProject(project, formatProfile, maxDurationMs);
-      await shell.saveArtifact(artifact);
+      const artifact = readyArtifact?.profile === formatProfile
+        ? readyArtifact
+        : await controller.exportProject(project, formatProfile, maxDurationMs);
+      const outcome = await shell.saveArtifact(artifact);
+      if (outcome === false) return;
       setStatusMessage(
         artifact.profile === "sound-bundle"
           ? copy.exportSuccessBundle
@@ -562,34 +587,42 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   const cropY = sticker?.edit.crop_y ?? 0.5;
   const squareMeta = sticker ? computeSquareCrop(sticker.width, sticker.height, cropX, cropY) : null;
   const stageBgStyle =
-    sticker && !isTransparentSelected && (activeProfile === "video-mp4" || !sticker.has_alpha)
+    sticker && !isTransparentSelected && (workflow || activeProfile === "video-mp4" || !sticker.has_alpha)
       ? { backgroundImage: "none", backgroundColor: currentMatte }
       : undefined;
 
+  const resetButton = (
+    <button
+      type="button"
+      data-testid="reset-all-btn"
+      className="stik-corner-btn stik-reset-btn"
+      title={copy.resetTooltip}
+      aria-label={copy.resetTooltip}
+      disabled={Boolean(workflow) && (isBusy || (!sticker && !audio))}
+      onClick={handleResetAll}
+    >
+      ✕
+    </button>
+  );
+
   return (
     <div
-      className="stik-shell"
+      className={`stik-shell${workflow ? " stik-web-workflow" : ""}`}
       data-testid="stiksound-minimal-app"
+      lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
       <header className="stik-top-corners">
-        <button
-          type="button"
-          data-testid="reset-all-btn"
-          className="stik-corner-btn stik-reset-btn"
-          title={copy.resetTooltip}
-          aria-label={copy.resetTooltip}
-          onClick={handleResetAll}
-        >
-          ✕
-        </button>
+        {workflow ? <h1>{copy.appTitle}</h1> : resetButton}
 
         <div className="stik-right-actions">
+          {workflow && resetButton}
           <button
             type="button"
             data-testid="overflow-menu-btn"
             className="stik-corner-btn stik-menu-btn"
             aria-label="Menu"
+            aria-expanded={menuOpen}
             onClick={() => {
               setDownloadMenuOpen(false);
               setMenuOpen((o) => !o);
@@ -605,6 +638,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
             disabled={!sticker || isBusy}
             title={sticker ? copy.downloadTooltip : exportDisabledReason}
             aria-label={copy.downloadTooltip}
+            aria-expanded={downloadMenuOpen}
             onClick={() => {
               setMenuOpen(false);
               setDownloadMenuOpen((o) => !o);
@@ -613,7 +647,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
             ⬇
           </button>
 
-          <button
+          {!workflow && <button
             type="button"
             data-testid="export-ok-btn"
             className={`stik-corner-btn stik-ok-btn ${canExport ? "ready" : "disabled"}`}
@@ -623,9 +657,10 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
             onClick={handlePreviewAndCopyArrow}
           >
             {isBusy ? "…" : "➔"}
-          </button>
+          </button>}
         </div>
       </header>
+      {workflow && <p className="stik-web-intro">{workflow.intro}</p>}
 
       {downloadMenuOpen && sticker && (
         <div className="stik-popover" data-testid="download-format-picker">
@@ -772,11 +807,12 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
 
       {readyArtifact ? (
         <main className="stik-preview-ready-card" data-testid="video-preview-ready">
+          {workflow && <h2 tabIndex={-1} ref={readyHeadingRef}>{workflow.ready}</h2>}
           {readyVideoUrl ? (
             <video
               src={readyVideoUrl}
               controls
-              autoPlay
+              autoPlay={!workflow}
               loop
               playsInline
               className="stik-ready-video"
@@ -785,26 +821,39 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
             <div className="stik-sticker-fallback">{readyArtifact.fileName}</div>
           )}
           <div className="stik-ready-actions">
+            {workflow && (
+              <button
+                type="button"
+                data-testid="save-ready-video"
+                className="stik-pill-btn stik-web-primary"
+                disabled={isBusy}
+                onClick={() => handleDownloadWithFormat(readyArtifact.profile)}
+              >
+                {copy.downloadBtnLabel}
+              </button>
+            )}
             <button
               type="button"
               data-testid="copy-again-btn"
-              className="stik-pill-btn stik-pill-accent"
-              onClick={() => copyArtifactNow(readyArtifact)}
+              className={`stik-pill-btn${workflow ? "" : " stik-pill-accent"}`}
+              disabled={Boolean(workflow) && isBusy}
+              onClick={() => copyArtifactNow(readyArtifact).catch(handleError)}
             >
               {copy.copyAgainBtn}
             </button>
-            <button
+            {!workflow && <button
               type="button"
               data-testid="preview-download-btn"
               className="stik-pill-btn"
               onClick={() => setDownloadMenuOpen((o) => !o)}
             >
               ⬇ {copy.downloadBtnLabel}
-            </button>
+            </button>}
             <button
               type="button"
               data-testid="back-to-edit-btn"
               className="stik-pill-btn"
+              disabled={Boolean(workflow) && isBusy}
               onClick={() => setReadyArtifact(null)}
             >
               {copy.backToEditBtn}
@@ -829,11 +878,21 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
             }
           }}
           onClick={() => {
-            if (!sticker) stickerFileInputRef.current?.click();
+            if (!sticker && !isBusy) stickerFileInputRef.current?.click();
             else if (audio) togglePlay();
           }}
         >
-          {!sticker ? (
+          {!sticker && workflow ? (
+            <button
+              type="button"
+              className="stik-web-file"
+              disabled={isBusy}
+            >
+              <span className="stik-plus-icon" aria-hidden="true">+</span>
+              <span className="stik-empty-title">{copy.stickerDropTitle}</span>
+              <span className="stik-empty-hint">{copy.stickerDropHint}</span>
+            </button>
+          ) : !sticker ? (
             <div className="stik-empty-sticker">
               <div className="stik-plus-icon">+</div>
               <p className="stik-empty-title">{copy.stickerDropTitle}</p>
@@ -940,12 +999,14 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
         <div
           data-testid={errorMessage ? "error-banner" : "status-banner"}
           className={`stik-toast ${errorMessage ? "error" : "success"}`}
+          role={errorMessage ? "alert" : "status"}
         >
           {errorMessage ?? statusMessage}
         </div>
       )}
 
-      <TimelineTrimBar
+      {workflow && !readyArtifact && <h2 className="stik-web-step">{workflow.audio}</h2>}
+      {(!workflow || !readyArtifact) && <TimelineTrimBar
         hasAudio={Boolean(audio)}
         durationMs={audio?.duration_ms ?? 0}
         startMs={assoc?.start_ms ?? 0}
@@ -965,11 +1026,37 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
         labels={{
           placeholder: copy.audioInputPlaceholder,
           pickBtn: copy.audioPickBtn,
+          replaceBtn: workflow?.replaceAudio,
           play: copy.playPreview,
           stop: copy.stopPreview,
           maxDurationAria: copy.maxDurationAria
         }}
-      />
+      />}
+
+      {workflow && !readyArtifact && (
+        <button
+          type="button"
+          data-testid="export-ok-btn"
+          className="stik-pill-btn stik-web-primary"
+          disabled={!canExport}
+          title={exportDisabledReason}
+          onClick={handlePreviewAndCopyArrow}
+        >
+          {isBusy ? workflow.rendering : workflow.create}
+        </button>
+      )}
+
+      {workflow && (
+        <details className="stik-web-help" open={readyArtifact ? true : undefined}>
+          <summary>{workflow.help}</summary>
+          <p>{workflow.compatibility}</p>
+          <ol>
+            <li>{workflow.gallery}</li>
+            <li>{workflow.createSticker}</li>
+          </ol>
+          <p>{workflow.videoFallback}</p>
+        </details>
+      )}
 
       <footer className="stik-copyright-footer" data-testid="copyright-footer">
         Copyright © 2026{" "}

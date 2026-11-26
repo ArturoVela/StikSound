@@ -19,17 +19,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
       - name: Run tests and build extension
         run: |
-          npm run typecheck
-          npm test
-          npm run build --workspace=@stiksound/extension
+          pnpm typecheck
+          pnpm test
+          pnpm --filter @stiksound/extension build
       - name: Package Chrome extension zip
         shell: bash
         run: |
@@ -47,19 +48,20 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
       - name: Install dependencies and build frontend
         run: |
-          npm ci
-          npm run build --workspace=@stiksound/desktop
+          pnpm install --frozen-lockfile
+          pnpm --filter @stiksound/desktop build
       - name: Build Tauri Windows installers and executable
         shell: pwsh
         run: |
-          npx --workspace=@stiksound/desktop tauri build --bundles nsis,msi
+          pnpm --filter @stiksound/desktop exec tauri build --bundles nsis,msi
           $tag = "${{ github.ref_name }}"
           if (-not $tag.StartsWith("v")) { $tag = "${{ github.event.inputs.tag }}" }
           $ver = $tag.TrimStart("v")
@@ -80,21 +82,22 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: aarch64-apple-darwin,x86_64-apple-darwin
       - name: Install dependencies and build frontend
         run: |
-          npm ci
-          npm run build --workspace=@stiksound/desktop
+          pnpm install --frozen-lockfile
+          pnpm --filter @stiksound/desktop build
       - name: Build Tauri macOS Universal (.app & .dmg)
         shell: bash
         run: |
-          npx --workspace=@stiksound/desktop tauri build --target universal-apple-darwin --bundles app,dmg
+          pnpm --filter @stiksound/desktop exec tauri build --target universal-apple-darwin --bundles app,dmg
           TAG="${GITHUB_REF_NAME}"
           if [[ "$TAG" != v* ]]; then TAG="${{ github.event.inputs.tag }}"; fi
           VERSION="${TAG#v}"
@@ -110,14 +113,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
       - name: Install dependencies and build CLI bundle
         run: |
-          npm ci
-          npm run build --workspace=@stiksound/cli
+          pnpm install --frozen-lockfile
+          pnpm --filter @stiksound/cli build
       - name: Stage portable CLI runtime dependencies
         shell: bash
         run: |
@@ -136,7 +140,7 @@ jobs:
               dependencies: runtimeDeps
             }, null, 2));
           '
-          npm --prefix "$STAGE_DEPS" install --omit=dev --no-audit --no-fund
+          pnpm --dir "$STAGE_DEPS" --ignore-workspace install --prod --no-frozen-lockfile --config.node-linker=hoisted
           mv "$STAGE_DEPS/node_modules" apps/cli/dist-release/prod_modules
           node apps/cli/build.mjs --pack-release
       - name: Package cross-platform CLI archive
