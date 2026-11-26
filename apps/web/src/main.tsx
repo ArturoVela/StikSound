@@ -102,7 +102,9 @@ const webWorkflow = {
     compatibility: "La opción de crear un sticker con sonido desde un video depende de tu cuenta en WhatsApp Beta para Android.",
     gallery: "Guarda el MP4 en la galería de tu teléfono.",
     createSticker: "En un chat de WhatsApp, abre Stickers, toca Crear (+) y elige el video de la galería.",
-    videoFallback: "También puedes compartir el MP4 en cualquier chat como video."
+    videoFallback: "En WhatsApp normal, toca Compartir y elige WhatsApp. Si no aparece, guarda el MP4 y adjúntalo en el chat como video.",
+    forkCredit: "Fork de",
+    authorCredit: " · Adaptado por Arturo Vela"
   },
   en: {
     intro: "Combine a sticker and audio into a square video for WhatsApp. Your files are processed on your device.",
@@ -115,7 +117,9 @@ const webWorkflow = {
     compatibility: "Creating a sound sticker from a video depends on your WhatsApp Beta account on Android.",
     gallery: "Save the MP4 to your phone’s gallery.",
     createSticker: "In a WhatsApp chat, open Stickers, tap Create (+), and select the video from your gallery.",
-    videoFallback: "You can also share the MP4 in any chat as a video."
+    videoFallback: "With regular WhatsApp, tap Share and choose WhatsApp. If it doesn’t appear, save the MP4 and attach it to a chat as a video.",
+    forkCredit: "Fork of",
+    authorCredit: " · Adapted by Arturo Vela"
   }
 };
 

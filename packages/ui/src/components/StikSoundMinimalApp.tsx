@@ -69,6 +69,8 @@ interface WebWorkflowLabels {
   createSticker: string;
   compatibility: string;
   videoFallback: string;
+  forkCredit: string;
+  authorCredit: string;
 }
 
 export interface StikSoundMinimalAppProps {
@@ -1059,11 +1061,11 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
       )}
 
       <footer className="stik-copyright-footer" data-testid="copyright-footer">
-        Copyright © 2026{" "}
+        {workflow?.forkCredit ?? "Copyright © 2026"}{" "}
         <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
           SilverFeit
         </a>
-        .
+        {workflow?.authorCredit ?? "."}
       </footer>
 
       {aboutOpen && (

@@ -27,7 +27,9 @@
 2. Elige el límite de 5 o 10 segundos, ajusta el fragmento y pulsa **Crear video MP4**.
 3. Pulsa **Guardar MP4**. Si tu cuenta de WhatsApp Beta para Android permite crear stickers con sonido desde la galería, abre un chat y elige **Stickers → Crear (+)**. También puedes mandar el MP4 como video.
 
-Este fork de [SilverFeit/StikSound](https://github.com/SilverFeit/StikSound) publica la web en [sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/).
+Arturo Vela adaptó este fork de [SilverFeit/StikSound](https://github.com/SilverFeit/StikSound) a su flujo de edición y publicación. La web está en [sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/).
+
+Con WhatsApp normal, usa **Compartir** para enviar el MP4 como video. Si WhatsApp no aparece en el menú, guarda el MP4 y adjúntalo en el chat. La [integración pública de stickers de WhatsApp](https://github.com/WhatsApp/stickers) admite imágenes WebP. La creación de stickers con sonido depende de la función disponible en tu cuenta.
 
 ## 🌐 Usar en la Web vs. Instalar
 
