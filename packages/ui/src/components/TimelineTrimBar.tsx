@@ -196,6 +196,7 @@ export const TimelineTrimBar: React.FC<TimelineTrimBarProps> = ({
             ref={trackRef}
             data-testid="waveform-track"
             className="stik-waveform-track"
+            dir="ltr"
             onClick={(e) => handleTrackPointer(e.clientX)}
           >
             <div className="stik-waveform-bars">
@@ -223,6 +224,7 @@ export const TimelineTrimBar: React.FC<TimelineTrimBarProps> = ({
               data-testid="trim-slider"
               aria-label={`${formatSec(activeWindowMs)} window position`}
               className="stik-trim-slider"
+              dir="ltr"
               min={0}
               max={maxStartMs}
               step={1}
@@ -234,7 +236,7 @@ export const TimelineTrimBar: React.FC<TimelineTrimBarProps> = ({
             />
           )}
 
-          <span data-testid="duration-readout" className="stik-duration-pill">
+          <span data-testid="duration-readout" className="stik-duration-pill" dir="ltr">
             {formatSec(selectedMs)} / {formatSec(maxWindowMs)}
           </span>
           {renderDurationSwitch()}

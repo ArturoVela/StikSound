@@ -23,6 +23,8 @@
 
 ## Usar el editor web
 
+El selector del encabezado muestra la bandera y el idioma activo. Tu elección se guarda para la próxima visita. El pie enlaza al portafolio y a otros proyectos de Arturo Vela.
+
 1. Elige una imagen, GIF o video corto y agrega un audio de tu dispositivo. Los videos con pista de audio la cargan automáticamente.
 2. Elige el límite de 5 o 10 segundos, ajusta el fragmento y pulsa **Crear video MP4**.
 3. Pulsa **Guardar MP4**. Si tu cuenta de WhatsApp Beta para Android permite crear stickers con sonido desde la galería, abre un chat y elige **Stickers → Crear (+)**. También puedes mandar el MP4 como video.

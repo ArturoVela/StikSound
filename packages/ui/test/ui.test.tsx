@@ -84,7 +84,7 @@ describe("StikSoundMinimalApp UI", () => {
         shell={{ saveArtifact, shareArtifact }}
         webWorkflow={{
           es: {
-            intro: "Editor",
+            sticker: "Elige el sticker",
             audio: "Audio",
             replaceAudio: "Cambiar audio",
             create: "Crear MP4",
@@ -94,9 +94,7 @@ describe("StikSoundMinimalApp UI", () => {
             gallery: "Galería",
             createSticker: "Crear sticker",
             compatibility: "Beta",
-            videoFallback: "Compartir video",
-            forkCredit: "Fork de",
-            authorCredit: " · Arturo Vela"
+            videoFallback: "Compartir video"
           }
         }}
       />

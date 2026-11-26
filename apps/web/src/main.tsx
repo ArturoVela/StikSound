@@ -1,6 +1,12 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { detectLocale, type ExportArtifact, type LocaleCode } from "@stiksound/core";
+import {
+  LOCALE_NATIVE_NAMES,
+  SUPPORTED_LOCALES,
+  detectLocale,
+  type ExportArtifact,
+  type LocaleCode
+} from "@stiksound/core";
 import { WebMediaEngine } from "@stiksound/media-web";
 import {
   StikSoundMinimalApp,
@@ -10,6 +16,7 @@ import {
 } from "@stiksound/ui";
 import "../../../packages/ui/src/styles.css";
 import "./mobile.css";
+import { webCopy } from "./workflow-labels";
 
 /**
  * StikSound web / PWA shell, aimed at iPhone Safari ("Add to Home Screen").
@@ -90,39 +97,6 @@ const shell: ShellBridge = {
   }
 };
 
-const webWorkflow = {
-  es: {
-    intro: "Combina un sticker y un audio en un video cuadrado para WhatsApp. Tus archivos se procesan en tu dispositivo.",
-    audio: "2. Agrega un audio",
-    replaceAudio: "Cambiar audio",
-    create: "3. Crear video MP4",
-    rendering: "Preparando video…",
-    ready: "Tu video está listo",
-    help: "Cómo usarlo en WhatsApp",
-    compatibility: "La opción de crear un sticker con sonido desde un video depende de tu cuenta en WhatsApp Beta para Android.",
-    gallery: "Guarda el MP4 en la galería de tu teléfono.",
-    createSticker: "En un chat de WhatsApp, abre Stickers, toca Crear (+) y elige el video de la galería.",
-    videoFallback: "En WhatsApp normal, toca Compartir y elige WhatsApp. Si no aparece, guarda el MP4 y adjúntalo en el chat como video.",
-    forkCredit: "Fork de",
-    authorCredit: " · Adaptado por Arturo Vela"
-  },
-  en: {
-    intro: "Combine a sticker and audio into a square video for WhatsApp. Your files are processed on your device.",
-    audio: "2. Add audio",
-    replaceAudio: "Replace audio",
-    create: "3. Create MP4 video",
-    rendering: "Creating video…",
-    ready: "Your video is ready",
-    help: "How to use it in WhatsApp",
-    compatibility: "Creating a sound sticker from a video depends on your WhatsApp Beta account on Android.",
-    gallery: "Save the MP4 to your phone’s gallery.",
-    createSticker: "In a WhatsApp chat, open Stickers, tap Create (+), and select the video from your gallery.",
-    videoFallback: "With regular WhatsApp, tap Share and choose WhatsApp. If it doesn’t appear, save the MP4 and attach it to a chat as a video.",
-    forkCredit: "Fork of",
-    authorCredit: " · Adapted by Arturo Vela"
-  }
-};
-
 const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   es: {
     exportTooltip: "Previsualizar el video MP4",
@@ -138,11 +112,10 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "Versión web. Todo se procesa en tu teléfono; nada se sube a internet. Para usar un sonido de MyInstants, descárgalo primero desde Safari y luego elígelo con el botón de audio. El video dura como máximo 5 o 10 segundos, según el botón de la barra (por defecto, 10).",
     ...(isTouch
       ? {
-          stickerDropTitle: "1. Elige tu sticker",
           stickerDropHint: "Imagen, GIF o video corto de tu galería.",
           hoverCropHint: "Arrastra para encuadrar"
         }
-      : { stickerDropTitle: "1. Elige tu sticker", stickerDropHint: "Abre, arrastra o pega una imagen, GIF o video corto." })
+      : { stickerDropHint: "Abre, arrastra o pega una imagen, GIF o video corto." })
   },
   en: {
     exportTooltip: "Preview the MP4 video",
@@ -158,19 +131,18 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "Web version. Everything runs on your phone; nothing is uploaded. To use a MyInstants sound, download it in Safari first, then pick it with the sound button. The video is at most 5 or 10 seconds, chosen with the bar button (10 by default).",
     ...(isTouch
       ? {
-          stickerDropTitle: "1. Choose your sticker",
           stickerDropHint: "Image, GIF or short video from your gallery.",
           hoverCropHint: "Drag to frame"
         }
-      : { stickerDropTitle: "1. Choose your sticker", stickerDropHint: "Open, drop or paste an image, GIF or short video." })
+      : { stickerDropHint: "Open, drop or paste an image, GIF or short video." })
   },
   pt: {
     exportTooltip: "Criar o vídeo e compartilhar",
     exportDisabledMissingAudio: "Adicione um áudio (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 Escolher áudio (MP3, M4A, WAV)",
+    audioPickBtn: "Escolher áudio",
     copyAgainBtn: "Compartilhar",
     downloadTooltip: "Salvar",
-    downloadBtnLabel: "Salvar",
+    downloadBtnLabel: "Salvar MP4",
     downloadChooseFormat: "Escolha o que salvar:",
     downloadFmtMp4: "Vídeo MP4 (5s / 10s)",
     exportSuccessVideo:
@@ -179,7 +151,6 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "Versão web. Tudo é processado no seu aparelho; nada é enviado à internet. Para usar um som do MyInstants, baixe o arquivo primeiro e escolha-o pelo botão de áudio. O vídeo dura no máximo 5 ou 10 segundos (10 por padrão).",
     ...(isTouch
       ? {
-          stickerDropTitle: "Toque para escolher seu sticker",
           stickerDropHint: "Foto, GIF ou vídeo curto de Fotos ou Arquivos",
           hoverCropHint: "Arraste para enquadrar"
         }
@@ -188,10 +159,10 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   fr: {
     exportTooltip: "Créer la vidéo et la partager",
     exportDisabledMissingAudio: "Ajoutez un audio (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 Choisir un son (MP3, M4A, WAV)",
+    audioPickBtn: "Choisir un son",
     copyAgainBtn: "Partager",
     downloadTooltip: "Enregistrer",
-    downloadBtnLabel: "Enregistrer",
+    downloadBtnLabel: "Enregistrer MP4",
     downloadChooseFormat: "Choisissez quoi enregistrer :",
     downloadFmtMp4: "Vidéo MP4 (5s / 10s)",
     exportSuccessVideo: "Terminé. Si vous n'avez pas choisi d'emplacement, vérifiez Fichiers → Téléchargements.",
@@ -199,7 +170,6 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "Version web. Tout est traité sur votre appareil ; rien n'est envoyé en ligne. Pour utiliser un son MyInstants, téléchargez-le d'abord puis sélectionnez-le avec le bouton audio. Durée max : 5 ou 10 s (10 par défaut).",
     ...(isTouch
       ? {
-          stickerDropTitle: "Touchez pour choisir votre sticker",
           stickerDropHint: "Photo, GIF ou courte vidéo depuis Photos ou Fichiers",
           hoverCropHint: "Glissez pour cadrer"
         }
@@ -208,10 +178,10 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   de: {
     exportTooltip: "Video erstellen und teilen",
     exportDisabledMissingAudio: "Ton hinzufügen (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 Ton wählen (MP3, M4A, WAV)",
+    audioPickBtn: "Ton wählen",
     copyAgainBtn: "Teilen",
     downloadTooltip: "Speichern",
-    downloadBtnLabel: "Speichern",
+    downloadBtnLabel: "Speichern MP4",
     downloadChooseFormat: "Speicherformat wählen:",
     downloadFmtMp4: "MP4-Video (5s / 10s)",
     exportSuccessVideo: "Fertig. Falls kein Ort gewählt wurde, schau unter Dateien → Downloads nach.",
@@ -219,7 +189,6 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "Web-Version. Alles läuft lokal auf deinem Gerät; nichts wird hochgeladen. Für MyInstants-Sounds lade die MP3-Datei zuerst herunter und wähle sie über den Audio-Button. Maximale Videolänge: 5 oder 10 Sekunden (Standard: 10).",
     ...(isTouch
       ? {
-          stickerDropTitle: "Tippe, um deinen Sticker zu wählen",
           stickerDropHint: "Foto, GIF oder kurzes Video aus Fotos oder Dateien",
           hoverCropHint: "Zum Zuschneiden ziehen"
         }
@@ -228,10 +197,10 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   it: {
     exportTooltip: "Crea il video e condividilo",
     exportDisabledMissingAudio: "Aggiungi un audio (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 Scegli audio (MP3, M4A, WAV)",
+    audioPickBtn: "Scegli audio",
     copyAgainBtn: "Condividi",
     downloadTooltip: "Salva",
-    downloadBtnLabel: "Salva",
+    downloadBtnLabel: "Salva MP4",
     downloadChooseFormat: "Scegli cosa salvare:",
     downloadFmtMp4: "Video MP4 (5s / 10s)",
     exportSuccessVideo: "Fatto. Se non hai scelto una cartella, guarda in File → Download.",
@@ -239,7 +208,6 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "Versione web. Tutto viene elaborato sul dispositivo; nulla viene caricato online. Per usare un audio di MyInstants, scaricalo prima e selezionalo dal pulsante audio. Durata massima: 5 o 10 secondi (10 predefinito).",
     ...(isTouch
       ? {
-          stickerDropTitle: "Tocca per scegliere lo sticker",
           stickerDropHint: "Foto, GIF o breve video da Foto o File",
           hoverCropHint: "Trascina per inquadrare"
         }
@@ -248,10 +216,10 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   ru: {
     exportTooltip: "Создать видео и поделиться",
     exportDisabledMissingAudio: "Добавьте аудио (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 Выбрать звук (MP3, M4A, WAV)",
+    audioPickBtn: "Выбрать звук",
     copyAgainBtn: "Поделиться",
     downloadTooltip: "Сохранить",
-    downloadBtnLabel: "Сохранить",
+    downloadBtnLabel: "Сохранить MP4",
     downloadChooseFormat: "Выберите, что сохранить:",
     downloadFmtMp4: "Видео MP4 (5 с / 10 с)",
     exportSuccessVideo: "Готово. Если место не выбрано, проверьте Файлы → Загрузки.",
@@ -259,7 +227,6 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "Веб-версия. Всё обрабатывается на вашем устройстве; ничего не загружается в сеть. Чтобы использовать звук с MyInstants, сначала скачайте его и выберите кнопкой аудио. Максимум 5 или 10 с (по умолчанию 10).",
     ...(isTouch
       ? {
-          stickerDropTitle: "Нажмите, чтобы выбрать стикер",
           stickerDropHint: "Фото, GIF или короткое видео из Фото или Файлов",
           hoverCropHint: "Потяните для кадрирования"
         }
@@ -268,10 +235,10 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   zh: {
     exportTooltip: "生成视频并分享",
     exportDisabledMissingAudio: "请添加音频（MP3、M4A、WAV）",
-    audioPickBtn: "🎵 选择音频（MP3、M4A、WAV）",
+    audioPickBtn: "选择音频",
     copyAgainBtn: "分享",
     downloadTooltip: "保存",
-    downloadBtnLabel: "保存",
+    downloadBtnLabel: "保存 MP4",
     downloadChooseFormat: "选择保存内容：",
     downloadFmtMp4: "MP4 视频（5 秒 / 10 秒）",
     exportSuccessVideo: "完成。若未选择保存位置，请在“文件 → 下载”中查看。",
@@ -279,7 +246,6 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "网页版。所有处理均在本地设备完成，不会上传任何数据。如需使用 MyInstants 音效，请先在浏览器中下载后，再通过音频按钮选择。最长 5 秒或 10 秒（默认 10 秒）。",
     ...(isTouch
       ? {
-          stickerDropTitle: "轻点以选择贴纸",
           stickerDropHint: "从“照片”或“文件”选择图片、GIF 或短视频",
           hoverCropHint: "拖动以调整构图"
         }
@@ -288,10 +254,10 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   ar: {
     exportTooltip: "إنشاء الفيديو ومشاركته",
     exportDisabledMissingAudio: "أضف ملفًا صوتيًا (MP3, M4A, WAV)",
-    audioPickBtn: "🎵 اختر صوتًا (MP3, M4A, WAV)",
+    audioPickBtn: "اختر صوتًا",
     copyAgainBtn: "مشاركة",
     downloadTooltip: "حفظ",
-    downloadBtnLabel: "حفظ",
+    downloadBtnLabel: "حفظ MP4",
     downloadChooseFormat: "اختر ما تريد حفظه:",
     downloadFmtMp4: "فيديو MP4 (5 أو 10 ثوانٍ)",
     exportSuccessVideo: "تم. إذا لم تختر مكانًا للحفظ، فابحث في الملفات ← التنزيلات.",
@@ -299,7 +265,6 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
       "نسخة الويب. تتم المعالجة بالكامل على جهازك ولا يُرفع شيء إلى الإنترنت. لاستخدام صوت من MyInstants، نزّله أولاً ثم اختره عبر زر الصوت. المدة القصوى 5 أو 10 ثوانٍ (10 افتراضيًا).",
     ...(isTouch
       ? {
-          stickerDropTitle: "اضغط لاختيار الملصق",
           stickerDropHint: "صورة أو GIF أو فيديو قصير من الصور أو الملفات",
           hoverCropHint: "اسحب لضبط الإطار"
         }
@@ -307,19 +272,122 @@ const webLabels: Record<LocaleCode, Partial<UiLabels>> = {
   }
 };
 
-const locale: LocaleCode = detectLocale(navigator.language);
+const LOCALE_KEY = "stiksound-web-language";
+const LOCALE_FLAGS: Record<LocaleCode, string> = {
+  es: "🇵🇪",
+  en: "🇺🇸",
+  pt: "🇧🇷",
+  fr: "🇫🇷",
+  de: "🇩🇪",
+  it: "🇮🇹",
+  ru: "🇷🇺",
+  zh: "🇨🇳",
+  ar: "🇸🇦"
+};
+const PROJECTS = [
+  { name: "PDF", url: "https://pdf.velaarturo.com/" },
+  { name: "Textos", url: "https://textos.velaarturo.com/" },
+  { name: "Explora San Martín", url: "https://explora.velaarturo.com/" }
+];
+const engine = new WebMediaEngine();
+const platform = { transparentVideo: false, myInstantsUrl: false, videoStickers: true };
+
+function WebApp() {
+  const [locale, setLocale] = useState(() => {
+    try {
+      return detectLocale(localStorage.getItem(LOCALE_KEY) ?? navigator.language);
+    } catch {
+      return detectLocale(navigator.language);
+    }
+  });
+  const copy = webCopy[locale];
+  const direction = locale === "ar" ? "rtl" : "ltr";
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = direction;
+  }, [locale, direction]);
+
+  return (
+    <div className="stik-site" dir={direction} lang={locale}>
+      <header className="stik-site-header">
+        <a className="stik-site-brand" href="#editor">
+          <img src={import.meta.env.BASE_URL + "icons/favicon-32.png"} width="32" height="32" alt="" />
+          StikSound
+        </a>
+        <label className="stik-language">
+          <span className="stik-language-flag" aria-hidden="true">{LOCALE_FLAGS[locale]}</span>
+          <span aria-hidden="true">{LOCALE_NATIVE_NAMES[locale]}</span>
+          <select
+            aria-label={copy.language}
+            data-testid="language-select"
+            value={locale}
+            onChange={(event) => {
+              const nextLocale = detectLocale(event.currentTarget.value);
+              setLocale(nextLocale);
+              try {
+                localStorage.setItem(LOCALE_KEY, nextLocale);
+              } catch {
+                // Language can still change for this page when storage is unavailable.
+              }
+            }}
+          >
+            {SUPPORTED_LOCALES.map((code) => (
+              <option key={code} value={code} lang={code} dir={code === "ar" ? "rtl" : "ltr"}>
+                {LOCALE_NATIVE_NAMES[code]}
+              </option>
+            ))}
+          </select>
+        </label>
+      </header>
+
+      <main id="editor" className="stik-site-layout">
+        <div className="stik-site-intro">
+          <h1>{copy.headline}</h1>
+          <p>{copy.intro}</p>
+        </div>
+        <StikSoundMinimalApp
+          engine={engine}
+          shell={shell}
+          locale={locale}
+          platform={platform}
+          labelOverrides={webLabels}
+          webWorkflow={webCopy}
+        />
+      </main>
+
+      <footer className="stik-site-footer">
+        <div className="stik-footer-content">
+          <div className="stik-footer-grid">
+            <div className="stik-footer-brand">
+              <a href="https://velaarturo.com/">Arturo Vela <span>· Perú</span></a>
+              <a href="mailto:dev@velaarturo.com">dev@velaarturo.com</a>
+            </div>
+            <nav className="stik-footer-links" aria-label={copy.projects}>
+              <h2>{copy.projects}</h2>
+              {PROJECTS.map(({ name, url }) => <a key={url} href={url}>{name}</a>)}
+              <a className="stik-footer-more" href={locale === "es" ? "https://velaarturo.com/es/proyectos" : "https://velaarturo.com/en/projects"}>
+                {copy.allProjects}
+              </a>
+            </nav>
+            <nav className="stik-footer-links" aria-label={copy.connect}>
+              <h2>{copy.connect}</h2>
+              <a href="https://github.com/ArturoVela/StikSound">GitHub</a>
+              <a href="https://velaarturo.com/es/contacto">{copy.contact}</a>
+            </nav>
+          </div>
+          <p className="stik-footer-credit" data-testid="copyright-footer">
+            {copy.forkCredit} <a href="https://github.com/SilverFeit/StikSound">SilverFeit</a> · {copy.authorCredit}
+          </p>
+        </div>
+      </footer>
+    </div>
+  );
+}
 
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <StikSoundMinimalApp
-      engine={new WebMediaEngine()}
-      providers={[]}
-      shell={shell}
-      initialLocale={locale}
-      platform={{ transparentVideo: false, myInstantsUrl: false, videoStickers: true }}
-      labelOverrides={webLabels}
-      webWorkflow={webWorkflow}
-    />
+    <WebApp />
   </React.StrictMode>
 );
 

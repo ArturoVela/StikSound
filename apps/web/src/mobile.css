@@ -1,63 +1,189 @@
-/* Phone-specific layer on top of packages/ui/src/styles.css */
+:root {
+  --bg: #080b12;
+  --surface: #121722;
+  --border: #2b3240;
+  --text: #f7f9fc;
+  --muted: #adb6c6;
+}
 
 html,
 body {
-  overscroll-behavior: none;
-  -webkit-tap-highlight-color: transparent;
+  height: auto;
+  overflow: visible;
+  user-select: auto;
+  -webkit-user-select: auto;
   -webkit-text-size-adjust: 100%;
 }
 
-/* 100vh on iOS Safari includes the area under the toolbars; dvh tracks the visible area.
-   Safe-area insets keep buttons clear of the notch and the home indicator. */
-.stik-shell {
-  height: 100vh;
-  height: 100dvh;
-  padding: calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right))
-    calc(14px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
+.stik-site {
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
 }
 
-html,
-body {
-  overflow: auto;
+.stik-site-header,
+.stik-site-layout,
+.stik-footer-content {
+  width: min(76rem, 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.stik-site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-start: calc(0.75rem + env(safe-area-inset-top));
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.stik-site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.5rem;
+  color: var(--text);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.stik-site-brand img {
+  flex: none;
+}
+
+.stik-language {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  color: var(--text);
+  font-size: 0.875rem;
+  line-height: 1.2;
+  font-weight: 650;
+}
+
+.stik-language-flag {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.stik-language::after {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+.stik-language select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.stik-site :is(a, button, summary, input):focus-visible,
+.stik-language:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.stik-site-layout {
+  display: grid;
+  align-items: start;
+  flex: 1;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(1.75rem, 5vw, 4.75rem);
+}
+
+.stik-site-intro h1 {
+  max-width: 18ch;
+  margin: 0;
+  font-size: clamp(2rem, 1.28rem + 3.6vw, 4.35rem);
+  font-weight: 720;
+  line-height: 1.06;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.stik-site-intro p {
+  max-width: 43ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 0.92rem + 0.45vw, 1.125rem);
+  line-height: 1.55;
 }
 
 .stik-web-workflow {
-  max-width: 38rem;
-  min-height: 100vh;
-  min-height: 100dvh;
+  --editor-gutter: clamp(0.75rem, 1.5vw, 1.125rem);
+  max-width: none;
   height: auto;
   justify-content: flex-start;
   overflow: visible;
-  gap: 0.875rem;
-  padding-block-start: calc(1.5rem + env(safe-area-inset-top));
+  gap: 0.75rem;
+  padding: var(--editor-gutter);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: #0e131c;
+  overflow-wrap: anywhere;
 }
 
-.stik-web-workflow h1,
-.stik-web-workflow h2,
-.stik-web-intro {
-  margin: 0;
+.stik-web-workflow .stik-top-corners {
+  position: relative;
+  justify-content: flex-end;
 }
 
-.stik-web-workflow h1 {
-  font-size: 1.75rem;
-  letter-spacing: -0.035em;
+.stik-web-workflow .stik-right-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
 
-.stik-web-intro {
-  max-width: 34rem;
-  color: var(--muted);
-  line-height: 1.5;
+.stik-web-workflow .stik-corner-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 0.375rem;
+}
+
+.stik-web-workflow .stik-popover {
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline: auto 0;
+  max-inline-size: 100%;
+  max-block-size: min(26rem, 60dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.stik-web-workflow .stik-popover-actions button {
+  min-height: 44px;
+  text-align: start;
 }
 
 .stik-web-workflow .stik-sticker-stage {
   flex: none;
   min-height: 13rem;
-  border-radius: 0.875rem;
+  min-height: clamp(9rem, 27dvh, 13rem);
+  border-radius: 0.625rem;
 }
 
 .stik-web-workflow .stik-sticker-stage.empty {
   background: var(--surface);
-  border-color: #596575;
+  border-color: #536072;
 }
 
 .stik-web-file {
@@ -68,7 +194,7 @@ body {
   gap: 0.375rem;
   width: 100%;
   min-height: inherit;
-  padding: 1.25rem;
+  padding: 1rem;
   border: 0;
   background: transparent;
   color: inherit;
@@ -86,14 +212,19 @@ body {
   line-height: 1.45;
 }
 
+.stik-web-workflow .stik-web-file:focus-visible {
+  outline-offset: -4px;
+}
+
 .stik-web-workflow .stik-sticker-stage.has-sticker {
   min-height: 0;
   padding: 0.75rem;
+  background: var(--surface);
 }
 
-.stik-web-workflow .stik-preview-box,
-.stik-web-workflow .stik-ready-video {
+.stik-web-workflow :is(.stik-preview-box, .stik-ready-video) {
   width: min(100%, 16rem);
+  width: min(100%, clamp(10rem, 38dvh, 18rem));
   height: auto;
   aspect-ratio: 1;
 }
@@ -101,20 +232,48 @@ body {
 .stik-web-workflow .stik-preview-ready-card {
   flex: none;
   gap: 0.875rem;
-  padding-block: 1.25rem;
+  padding-block: 1rem;
   border-color: var(--border);
 }
 
 .stik-web-workflow .stik-preview-ready-card h2 {
+  margin: 0;
   font-size: 1.125rem;
 }
 
 .stik-web-workflow .stik-web-step {
-  margin-block-end: -0.375rem;
+  margin: 0 0 -0.25rem;
   font-size: 1rem;
 }
 
-.stik-web-workflow .stik-pill-btn {
+.stik-web-workflow .stik-audio-empty-form {
+  flex-wrap: wrap;
+}
+
+.stik-web-workflow .stik-pill-wide {
+  flex: 1 1 8rem;
+}
+
+.stik-web-workflow .stik-waveform-track {
+  min-width: min(9rem, 100%);
+}
+
+.stik-web-workflow .stik-play-btn {
+  min-width: 44px;
+  min-height: 44px;
+}
+
+.stik-web-workflow .stik-duration-switch-btn {
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 0.8125rem;
+}
+
+.stik-web-workflow .stik-duration-pill {
+  font-size: 0.8125rem;
+}
+
+.stik-web-workflow :is(.stik-pill-btn, .stik-trans-chip) {
   min-height: 44px;
   font-size: 0.875rem;
 }
@@ -123,43 +282,35 @@ body {
   min-height: 48px;
   background: var(--accent);
   color: #08180e;
-  font-weight: 700;
+  font-weight: 750;
 }
 
 .stik-web-workflow button:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
+  opacity: 0.52;
 }
 
-.stik-web-workflow :is(button, summary, input):focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.stik-web-workflow .stik-web-file:focus-visible {
-  outline-offset: -4px;
-}
-
-.stik-web-workflow .stik-popover {
-  top: calc(4.5rem + env(safe-area-inset-top));
-  max-width: calc(100% - 2rem);
+.stik-web-workflow .stik-about-modal {
+  max-height: 90dvh;
 }
 
 .stik-web-help {
-  padding: 0.875rem;
+  padding-inline: 0.875rem;
   border: 1px solid var(--border);
-  border-radius: 0.875rem;
+  border-radius: 0.625rem;
   font-size: 0.875rem;
   line-height: 1.55;
 }
 
 .stik-web-help summary {
+  min-height: 44px;
+  padding-block: 0.625rem;
   cursor: pointer;
   font-weight: 600;
 }
 
 .stik-web-help :is(p, ol) {
-  margin-block: 0.625rem 0;
+  margin-block: 0 0.75rem;
   color: var(--muted);
 }
 
@@ -167,9 +318,109 @@ body {
   padding-inline-start: 1.375rem;
 }
 
+.stik-site-footer {
+  border-block-start: 1px solid var(--border);
+  padding-block: 1.5rem calc(1.25rem + env(safe-area-inset-bottom));
+}
+
+.stik-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.stik-footer-brand {
+  grid-column: 1 / -1;
+}
+
+.stik-footer-brand,
+.stik-footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.stik-site-footer h2,
+.stik-site-footer p {
+  margin: 0;
+}
+
+.stik-footer-links h2 {
+  padding-block-end: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.stik-site-footer a {
+  display: inline-block;
+  padding-block: 0.375rem;
+  font-size: 0.9375rem;
+  color: var(--text);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+
+.stik-footer-brand a:first-child {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.stik-footer-brand span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.stik-site-footer .stik-footer-more {
+  color: var(--accent);
+}
+
+.stik-site-footer .stik-footer-credit {
+  margin-block-start: 1.25rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.stik-footer-credit a {
+  font-size: inherit;
+  text-decoration: underline;
+}
+
+@media (min-width: 48rem) {
+  .stik-footer-grid {
+    grid-template-columns: 1.2fr 1fr 0.85fr;
+    gap: 2rem;
+  }
+
+  .stik-footer-brand {
+    grid-column: auto;
+  }
+}
+
+@media (min-width: 56rem) {
+  .stik-site-layout {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  }
+
+  .stik-site-intro {
+    padding-block-start: clamp(0.5rem, 2vw, 2rem);
+  }
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .stik-web-file:hover {
-    background: #252b35;
+  .stik-site-footer a:hover {
+    text-decoration: underline;
+  }
+
+  .stik-web-file:hover:enabled {
+    background: #171e2a;
+  }
+
+  .stik-language:hover {
+    border-color: #637085;
   }
 
   .stik-web-workflow .stik-web-primary:hover:enabled {
@@ -188,63 +439,13 @@ body {
 }
 
 @media (pointer: coarse) {
-  /* Apple's minimum comfortable touch target is 44 pt */
-  .stik-corner-btn {
-    width: 44px;
-    height: 44px;
-    font-size: 18px;
-  }
-
-  .stik-trans-label {
-    font-size: 13px;
-  }
-
-  .stik-trans-chip {
-    font-size: 13px;
-    padding: 8px 12px;
-  }
-
-  .stik-color-chip input {
-    width: 34px;
-    height: 34px;
-  }
-
-  .stik-pill-btn {
-    padding: 11px 14px;
-    font-size: 14px;
-  }
-
-  .stik-play-btn {
-    min-width: 44px;
+  .stik-footer-grid a {
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
   }
 
-  .stik-preview-box {
-    width: min(74vw, 320px);
-    height: min(74vw, 320px);
-  }
-
-  .stik-empty-title {
-    font-size: 16px;
-  }
-
-  .stik-empty-hint {
-    font-size: 13px;
-  }
-
-  .stik-res-badge {
-    font-size: 11px;
-    padding: 3px 9px;
-  }
-
-  .stik-popover button {
-    min-height: 44px;
-  }
-
-  /* iOS zooms into any focused field smaller than 16px */
-  input,
-  select,
-  textarea {
+  .stik-language select {
     font-size: 16px;
   }
 }

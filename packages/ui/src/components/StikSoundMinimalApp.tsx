@@ -58,7 +58,7 @@ const VIDEO_ACCEPT = "video/mp4,video/quicktime,video/webm,.mp4,.mov,.m4v,.webm"
 export type UiLabels = typeof esLocale;
 
 interface WebWorkflowLabels {
-  intro: string;
+  sticker: string;
   audio: string;
   replaceAudio: string;
   create: string;
@@ -69,8 +69,6 @@ interface WebWorkflowLabels {
   createSticker: string;
   compatibility: string;
   videoFallback: string;
-  forkCredit: string;
-  authorCredit: string;
 }
 
 export interface StikSoundMinimalAppProps {
@@ -78,6 +76,7 @@ export interface StikSoundMinimalAppProps {
   providers?: SoundProvider[];
   shell: ShellBridge;
   initialLocale?: LocaleCode;
+  locale?: LocaleCode;
   initialState?: ProjectWorkspaceState;
   platform?: PlatformOptions;
   labelOverrides?: Partial<Record<LocaleCode, Partial<UiLabels>>>;
@@ -121,6 +120,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   providers = [],
   shell,
   initialLocale = "es",
+  locale: selectedLocale,
   initialState,
   platform,
   labelOverrides,
@@ -131,7 +131,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   const allowMyInstantsUrl = platform?.myInstantsUrl !== false;
   const allowVideoStickers = platform?.videoStickers === true;
   const controller = useMemo(() => new ProjectController(engine, providers), [engine, providers]);
-  const [locale, setLocale] = useState<LocaleCode>(initialLocale);
+  const [localLocale, setLocale] = useState<LocaleCode>(initialLocale);
   const [project, setProject] = useState<ProjectWorkspaceState>(() => initialState ?? createProject());
   const [urlInput, setUrlInput] = useState("");
   const [isBusy, setIsBusy] = useState(false);
@@ -151,7 +151,9 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
   const playbackTimerRef = useRef<number | null>(null);
   const readyHeadingRef = useRef<HTMLHeadingElement>(null);
 
+  const locale = selectedLocale ?? localLocale;
   const workflow = webWorkflow?.[locale];
+  const EditorStage = workflow ? "div" : "main";
   const copy: UiLabels = useMemo(
     () => ({ ...LOCALES[locale], ...labelOverrides?.[locale] }),
     [locale, labelOverrides]
@@ -615,7 +617,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
       dir={locale === "ar" ? "rtl" : "ltr"}
     >
       <header className="stik-top-corners">
-        {workflow ? <h1>{copy.appTitle}</h1> : resetButton}
+        {!workflow && resetButton}
 
         <div className="stik-right-actions">
           {workflow && resetButton}
@@ -661,121 +663,122 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
             {isBusy ? "…" : "➔"}
           </button>}
         </div>
-      </header>
-      {workflow && <p className="stik-web-intro">{workflow.intro}</p>}
 
-      {downloadMenuOpen && sticker && (
-        <div className="stik-popover" data-testid="download-format-picker">
-          <div className="stik-popover-label">{copy.downloadChooseFormat}</div>
-          <div className="stik-popover-actions">
-            <button
-              type="button"
-              data-testid="download-fmt-video-mp4"
-              disabled={!audio || !trimValid}
-              onClick={() => handleDownloadWithFormat("video-mp4")}
-            >
-              {copy.downloadFmtMp4}
-            </button>
-            {allowTransparent && (
+        {downloadMenuOpen && sticker && (
+          <div className="stik-popover" data-testid="download-format-picker">
+            <div className="stik-popover-label">{copy.downloadChooseFormat}</div>
+            <div className="stik-popover-actions">
               <button
                 type="button"
-                data-testid="download-fmt-video-webm-alpha"
+                data-testid="download-fmt-video-mp4"
                 disabled={!audio || !trimValid}
-                onClick={() => handleDownloadWithFormat("video-webm-alpha")}
+                onClick={() => handleDownloadWithFormat("video-mp4")}
               >
-                {copy.downloadFmtWebm}
+                {copy.downloadFmtMp4}
               </button>
-            )}
-            <button
-              type="button"
-              data-testid="download-fmt-sound-bundle"
-              disabled={!audio || !trimValid}
-              onClick={() => handleDownloadWithFormat("sound-bundle")}
-            >
-              {copy.downloadFmtBundle}
-            </button>
-            <button
-              type="button"
-              data-testid="download-fmt-standard-webp"
-              onClick={() => handleDownloadWithFormat("standard-webp")}
-            >
-              {copy.downloadFmtWebp}
-            </button>
-          </div>
-          <p className="stik-popover-note" data-testid="download-whatsapp-note">
-            {copy.downloadWhatsappNote}
-          </p>
-        </div>
-      )}
-
-      {menuOpen && (
-        <div className="stik-popover" data-testid="overflow-menu">
-          <div className="stik-popover-actions">
-            <button
-              type="button"
-              onClick={async () => {
-                setMenuOpen(false);
-                if (shell.openProjectZip) {
-                  const zipBytes = await shell.openProjectZip();
-                  if (zipBytes) {
-                    setReadyArtifact(null);
-                    const opened = await controller.openProject(zipBytes);
-                    const openedAssoc = opened.manifest.associations[0];
-                    if (openedAssoc && openedAssoc.end_ms - openedAssoc.start_ms > 5_000) {
-                      setMaxDurationMs(10_000);
-                    }
-                    setProject(opened);
-                  }
-                } else {
-                  projectZipInputRef.current?.click();
-                }
-              }}
-            >
-              {copy.menuOpenProject}
-            </button>
-            <button
-              type="button"
-              onClick={async () => {
-                setMenuOpen(false);
-                try {
-                  const zipBytes = await controller.saveProject(project);
-                  if (shell.saveProjectZip) {
-                    await shell.saveProjectZip(zipBytes, `${project.manifest.project.name}.stiksound.zip`);
-                  }
-                } catch (err) {
-                  handleError(err);
-                }
-              }}
-            >
-              {copy.menuSaveProject}
-            </button>
-            <label className="stik-popover-row">
-              <span>{copy.menuLanguage}</span>
-              <select
-                data-testid="language-select"
-                aria-label={copy.menuLanguage}
-                value={locale}
-                onChange={(e) => setLocale(e.target.value as LocaleCode)}
+              {allowTransparent && (
+                <button
+                  type="button"
+                  data-testid="download-fmt-video-webm-alpha"
+                  disabled={!audio || !trimValid}
+                  onClick={() => handleDownloadWithFormat("video-webm-alpha")}
+                >
+                  {copy.downloadFmtWebm}
+                </button>
+              )}
+              <button
+                type="button"
+                data-testid="download-fmt-sound-bundle"
+                disabled={!audio || !trimValid}
+                onClick={() => handleDownloadWithFormat("sound-bundle")}
               >
-                {SUPPORTED_LOCALES.map((code) => (
-                  <option key={code} value={code}>
-                    {LOCALE_NATIVE_NAMES[code]}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                setAboutOpen(true);
-              }}
-            >
-              {copy.menuAbout}
-            </button>
+                {copy.downloadFmtBundle}
+              </button>
+              <button
+                type="button"
+                data-testid="download-fmt-standard-webp"
+                onClick={() => handleDownloadWithFormat("standard-webp")}
+              >
+                {copy.downloadFmtWebp}
+              </button>
+            </div>
+            <p className="stik-popover-note" data-testid="download-whatsapp-note">
+              {copy.downloadWhatsappNote}
+            </p>
           </div>
-        </div>
-      )}
+        )}
+
+        {menuOpen && (
+          <div className="stik-popover" data-testid="overflow-menu">
+            <div className="stik-popover-actions">
+              <button
+                type="button"
+                onClick={async () => {
+                  setMenuOpen(false);
+                  if (shell.openProjectZip) {
+                    const zipBytes = await shell.openProjectZip();
+                    if (zipBytes) {
+                      setReadyArtifact(null);
+                      const opened = await controller.openProject(zipBytes);
+                      const openedAssoc = opened.manifest.associations[0];
+                      if (openedAssoc && openedAssoc.end_ms - openedAssoc.start_ms > 5_000) {
+                        setMaxDurationMs(10_000);
+                      }
+                      setProject(opened);
+                    }
+                  } else {
+                    projectZipInputRef.current?.click();
+                  }
+                }}
+              >
+                {copy.menuOpenProject}
+              </button>
+              <button
+                type="button"
+                onClick={async () => {
+                  setMenuOpen(false);
+                  try {
+                    const zipBytes = await controller.saveProject(project);
+                    if (shell.saveProjectZip) {
+                      await shell.saveProjectZip(zipBytes, `${project.manifest.project.name}.stiksound.zip`);
+                    }
+                  } catch (err) {
+                    handleError(err);
+                  }
+                }}
+              >
+                {copy.menuSaveProject}
+              </button>
+              {selectedLocale === undefined && (
+                <label className="stik-popover-row">
+                  <span>{copy.menuLanguage}</span>
+                  <select
+                    data-testid="language-select"
+                    aria-label={copy.menuLanguage}
+                    value={locale}
+                    onChange={(event) => setLocale(event.currentTarget.value as LocaleCode)}
+                  >
+                    {SUPPORTED_LOCALES.map((code) => (
+                      <option key={code} value={code} lang={code}>
+                        {LOCALE_NATIVE_NAMES[code]}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setMenuOpen(false);
+                  setAboutOpen(true);
+                }}
+              >
+                {copy.menuAbout}
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
 
       <input
         ref={stickerFileInputRef}
@@ -808,7 +811,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
       />
 
       {readyArtifact ? (
-        <main className="stik-preview-ready-card" data-testid="video-preview-ready">
+        <EditorStage className="stik-preview-ready-card" data-testid="video-preview-ready">
           {workflow && <h2 tabIndex={-1} ref={readyHeadingRef}>{workflow.ready}</h2>}
           {readyVideoUrl ? (
             <video
@@ -861,12 +864,12 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
               {copy.backToEditBtn}
             </button>
           </div>
-        </main>
+        </EditorStage>
       ) : (
-        <main
+        <EditorStage
           data-testid="sticker-zone"
           className={`stik-sticker-stage ${sticker ? "has-sticker" : "empty"}${canCrop ? " crop-enabled" : ""}`}
-          style={stageBgStyle}
+          style={workflow ? undefined : stageBgStyle}
           onPointerMove={handleStagePointerMove}
           onDragOver={(e) => e.preventDefault()}
           onDrop={async (e) => {
@@ -891,7 +894,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
               disabled={isBusy}
             >
               <span className="stik-plus-icon" aria-hidden="true">+</span>
-              <span className="stik-empty-title">{copy.stickerDropTitle}</span>
+              <span className="stik-empty-title">{workflow.sticker}</span>
               <span className="stik-empty-hint">{copy.stickerDropHint}</span>
             </button>
           ) : !sticker ? (
@@ -901,7 +904,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
               <p className="stik-empty-hint">{copy.stickerDropHint}</p>
             </div>
           ) : (
-            <div className="stik-preview-box">
+            <div className="stik-preview-box" style={workflow ? stageBgStyle : undefined}>
               {stickerPreviewUrl && stickerIsVideo ? (
                 <video
                   ref={(el) => {
@@ -954,7 +957,7 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
               )}
             </div>
           )}
-        </main>
+        </EditorStage>
       )}
 
       {!readyArtifact && sticker && sticker.has_alpha && (
@@ -1060,13 +1063,12 @@ export const StikSoundMinimalApp: React.FC<StikSoundMinimalAppProps> = ({
         </details>
       )}
 
-      <footer className="stik-copyright-footer" data-testid="copyright-footer">
-        {workflow?.forkCredit ?? "Copyright © 2026"}{" "}
-        <a href={REPO_URL} target="_blank" rel="noopener noreferrer">
-          SilverFeit
-        </a>
-        {workflow?.authorCredit ?? "."}
-      </footer>
+      {!workflow && (
+        <footer className="stik-copyright-footer" data-testid="copyright-footer">
+          Copyright © 2026{" "}
+          <a href={REPO_URL} target="_blank" rel="noopener noreferrer">SilverFeit</a>.
+        </footer>
+      )}
 
       {aboutOpen && (
         <div className="stik-modal-backdrop" onClick={() => setAboutOpen(false)}>
