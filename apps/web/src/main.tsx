@@ -313,7 +313,7 @@ function WebApp() {
       <header className="stik-site-header">
         <a className="stik-site-brand" href="#editor">
           <img src={import.meta.env.BASE_URL + "icons/favicon-32.png"} width="32" height="32" alt="" />
-          StikSound
+          StikSound Vela
         </a>
         <label className="stik-language">
           <span className="stik-language-flag" aria-hidden="true">{LOCALE_FLAGS[locale]}</span>
@@ -345,6 +345,9 @@ function WebApp() {
         <div className="stik-site-intro">
           <h1>{copy.headline}</h1>
           <p>{copy.intro}</p>
+          <a className="stik-android-link" href="https://github.com/ArturoVela/StikSound/releases/latest">
+            {copy.android}
+          </a>
         </div>
         <StikSoundMinimalApp
           engine={engine}

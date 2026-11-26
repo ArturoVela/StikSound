@@ -1,0 +1,21 @@
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+android {
+    namespace 'com.velaarturo.stiksound'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.velaarturo.stiksound'
+        minSdk 28
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+        testInstrumentationRunner 'com.velaarturo.stiksound.StickerContractSmoke'
+    }
+
+    androidResources {
+        noCompress += ['png']
+    }
+}

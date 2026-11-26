@@ -7,6 +7,7 @@ interface SiteCopy {
   language: string;
   headline: string;
   intro: string;
+  android: string;
   projects: string;
   allProjects: string;
   connect: string;
@@ -20,6 +21,7 @@ export const webCopy = {
     language: "Idioma",
     headline: "Crea stickers con sonido para WhatsApp",
     intro: "Combina una imagen, un GIF o un video corto con tu audio. Recorta el fragmento y guarda un MP4. Todo se procesa en tu dispositivo.",
+    android: "Descargar para Android",
     sticker: "1. Elige tu sticker",
     audio: "2. Agrega un audio",
     replaceAudio: "Cambiar audio",
@@ -42,6 +44,7 @@ export const webCopy = {
     language: "Language",
     headline: "Make sound stickers for WhatsApp",
     intro: "Pair an image, GIF or short video with your audio. Trim the clip and save an MP4. Everything runs on your device.",
+    android: "Download for Android",
     sticker: "1. Choose your sticker",
     audio: "2. Add audio",
     replaceAudio: "Replace audio",
@@ -64,6 +67,7 @@ export const webCopy = {
     language: "Idioma",
     headline: "Crie figurinhas com som para o WhatsApp",
     intro: "Combine uma imagem, GIF ou vídeo curto com seu áudio. Recorte o trecho e salve um MP4. Tudo é processado no seu dispositivo.",
+    android: "Baixar para Android",
     sticker: "1. Escolha sua figurinha",
     audio: "2. Adicione um áudio",
     replaceAudio: "Trocar áudio",
@@ -86,6 +90,7 @@ export const webCopy = {
     language: "Langue",
     headline: "Créez des stickers sonores pour WhatsApp",
     intro: "Associez une image, un GIF ou une courte vidéo à votre son. Découpez l’extrait puis enregistrez-le en MP4. Tout se passe sur votre appareil.",
+    android: "Télécharger pour Android",
     sticker: "1. Choisissez un sticker",
     audio: "2. Ajoutez un son",
     replaceAudio: "Changer le son",
@@ -108,6 +113,7 @@ export const webCopy = {
     language: "Sprache",
     headline: "Erstelle Sticker mit Ton für WhatsApp",
     intro: "Kombiniere ein Bild, GIF oder kurzes Video mit Ton. Schneide den Ausschnitt zu und speichere ihn als MP4. Alles läuft auf deinem Gerät.",
+    android: "Für Android herunterladen",
     sticker: "1. Sticker auswählen",
     audio: "2. Ton hinzufügen",
     replaceAudio: "Ton ändern",
@@ -130,6 +136,7 @@ export const webCopy = {
     language: "Lingua",
     headline: "Crea sticker con audio per WhatsApp",
     intro: "Abbina un’immagine, una GIF o un breve video al tuo audio. Ritaglia il frammento e salvalo come MP4. Tutto avviene sul tuo dispositivo.",
+    android: "Scarica per Android",
     sticker: "1. Scegli uno sticker",
     audio: "2. Aggiungi un audio",
     replaceAudio: "Cambia audio",
@@ -152,6 +159,7 @@ export const webCopy = {
     language: "Язык",
     headline: "Создавайте стикеры со звуком для WhatsApp",
     intro: "Добавьте звук к изображению, GIF или короткому видео. Обрежьте фрагмент и сохраните MP4. Файлы обрабатываются на вашем устройстве.",
+    android: "Скачать для Android",
     sticker: "1. Выберите стикер",
     audio: "2. Добавьте звук",
     replaceAudio: "Заменить звук",
@@ -174,6 +182,7 @@ export const webCopy = {
     language: "语言",
     headline: "制作 WhatsApp 有声贴纸",
     intro: "为图片、GIF 或短视频添加声音。裁剪片段并保存为 MP4，所有文件均在你的设备上处理。",
+    android: "下载 Android 版",
     sticker: "1. 选择贴纸",
     audio: "2. 添加音频",
     replaceAudio: "更换音频",
@@ -196,6 +205,7 @@ export const webCopy = {
     language: "اللغة",
     headline: "أنشئ ملصقات صوتية لواتساب",
     intro: "أضف صوتك إلى صورة أو GIF أو فيديو قصير. قصّ المقطع واحفظه بصيغة MP4. تتم معالجة الملفات على جهازك.",
+    android: "تنزيل لأندرويد",
     sticker: "١. اختر الملصق",
     audio: "٢. أضف الصوت",
     replaceAudio: "غيّر الصوت",

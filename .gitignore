@@ -24,3 +24,8 @@ Thumbs.db
 
 # Internal handoff docs
 docs/gemini-handoff/
+
+# Local Android and Cloudflare build state
+.gradle/
+apps/android/local.properties
+.wrangler/

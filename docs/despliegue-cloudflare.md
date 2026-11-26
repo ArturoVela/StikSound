@@ -1,4 +1,4 @@
-# Despliegue de StikSound
+# Despliegue de StikSound Vela
 
 - Repositorio público de [ArturoVela/StikSound](https://github.com/ArturoVela/StikSound), fork de [SilverFeit/StikSound](https://github.com/SilverFeit/StikSound) adaptado por Arturo Vela.
 - Producción en [sound.wpp.velaarturo.com](https://sound.wpp.velaarturo.com/) mediante el Worker `stiksound-wpp` de Cloudflare.
